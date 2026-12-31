@@ -150,9 +150,9 @@ td .sub{color:var(--muted);font-size:12.5px;display:block}
 /* Dialogs */
 dialog{border:0;padding:0;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg)}
 dialog::backdrop{background:rgba(10,14,22,.5);backdrop-filter:blur(2px)}
-dialog.sheet{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(560px,100vw);max-width:100vw;border-radius:22px 0 0 22px;overflow-x:hidden;overflow-y:auto}
+dialog.sheet{margin:auto;height:fit-content;max-height:calc(100dvh - 32px);width:min(720px,calc(100vw - 24px));max-width:calc(100vw - 24px);border-radius:22px;overflow-x:hidden;overflow-y:auto}
 dialog.modal{width:min(620px,calc(100vw - 24px));border-radius:22px;max-height:calc(100dvh - 40px)}
-@media (max-width:640px){dialog.sheet{border-radius:0;width:100vw}}
+@media (max-width:640px){dialog.sheet{border-radius:16px}}
 .dh{position:sticky;top:0;background:var(--surface);padding:18px 22px 14px;border-bottom:1px solid var(--line);z-index:2;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .dh h2{margin:4px 0 0;font-size:22px;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
 .x{border:0;background:var(--surface-2);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
@@ -164,16 +164,16 @@ dialog:focus{outline:none}
 .kv span{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
 .kv b{display:flex;align-items:center;gap:8px;margin-top:2px;white-space:nowrap}
 h3.sec{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
-.itwrap{border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.itwrap{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .itab{width:100%;border-collapse:collapse;min-width:0}
 .itab th{position:static;padding:8px 10px;white-space:nowrap}
 .itab td{padding:9px 10px;white-space:nowrap;font-size:13px}
-.itab td.nm{width:100%}
+.itab td.nm{width:100%;white-space:normal;overflow-wrap:anywhere}
 .itab tbody tr{cursor:default}
 .itab tbody tr:hover{background:inherit}
 .itab tbody tr:last-child td{border-bottom:0}
 .itab tr.hit td{background:var(--accent-soft)}
-.itab .link{white-space:nowrap}
+.itab .link{white-space:normal;overflow-wrap:anywhere}
 .ilist{border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .irow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:2px;padding:11px 14px;border-top:1px solid var(--line)}
 .irow:first-child{border-top:0}
@@ -281,6 +281,15 @@ h3.sec{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.07
   .itab th:first-child,.itab td:first-child{padding-left:10px}
   .itab th:last-child,.itab td:last-child{padding-right:9px}
   .iname,.iamt{font-size:13px}
+  /* item name on its own line so it is not squeezed */
+  .itab,.itab thead,.itab tbody{display:block}
+  .itab tr{display:grid;grid-template-columns:44px 1fr 48px 1fr}
+  .itab td,.itab th{display:block;min-width:0}
+  .itab td.nm,.itab th:first-child{grid-column:1/-1;width:auto;padding-right:10px}
+  .itab td.nm{border-bottom:0;padding-bottom:0}
+  .itab th:first-child{border-bottom:0;padding-bottom:0}
+  .itab tbody tr:last-child td.nm{border-bottom:0}
+  .itab td:nth-child(2),.itab th:nth-child(2){text-align:left;padding-left:10px}
   .isub{font-size:11.5px}
   .sum{gap:4px}
   .sum .s{font-size:12.5px}
